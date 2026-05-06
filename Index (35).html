@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lamborghini Aventador SVJ 63 — Jan's Works</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --accent-white: #ffffff;
+    --text-main: #f0ede8;
+    --text-gray: #a0a0a0;
+    --text-dim: #555;
+    --dark-bg: #06060a;
+    --mid-bg: #111116;
+    --line-color: rgba(255, 255, 255, 0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark-bg);
+    color: var(--text-main);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* ── NAV (تقليل ارتفاع الهيدر) ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 48px;
+    background: linear-gradient(to bottom, rgba(6,6,10,0.98) 0%, transparent 100%);
+  }
+  .nav-brand { font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 6px; color: var(--accent-white); }
+  .nav-right { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; letter-spacing: 3px; color: var(--text-gray); }
+
+  /* ── HERO (تقليل المسافات الداخلية) ── */
+  .hero {
+    position: relative;
+    min-height: 85vh; /* تقليل الارتفاع الكلي */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 80px 24px 40px;
+  }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #1a1a20 0%, var(--dark-bg) 100%); }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--line-color) 1px, transparent 1px), linear-gradient(90deg, var(--line-color) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+    opacity: 0.2;
+  }
+  .hero-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 6px; text-transform: uppercase; color: var(--text-gray); margin-bottom: 10px; z-index: 1; opacity: 0; animation: fadeUp .7s .1s forwards; }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(38px, 7vw, 90px); line-height: 0.92; text-align: center; letter-spacing: 3px; z-index: 1; opacity: 0; animation: fadeUp .7s .25s forwards; }
+  
+  .hero-image-wrap { position: relative; width: 100%; max-width: 850px; margin: 25px auto 0; z-index: 1; opacity: 0; animation: fadeUp .9s .4s forwards; }
+  .hero-image-wrap img { width: 100%; display: block; filter: drop-shadow(0 20px 50px rgba(0,0,0,0.8)); border-radius: 4px; }
+
+  /* ── SPECS (تقليل المسافات بين الأسطر) ── */
+  .specs-section { padding: 40px 48px; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .section-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--text-gray); margin-bottom: 25px; display: flex; align-items: center; gap: 15px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--line-color); }
+  
+  .specs-list { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line-color); }
+  .spec-row { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--line-color); }
+  .spec-row:nth-child(odd) { padding-right: 30px; border-right: 1px solid var(--line-color); }
+  .spec-row:nth-child(even) { padding-left: 30px; }
+  .spec-val { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--accent-white); }
+
+  /* ── PORTFOLIO (تقليل حجم الكروت والمسافات) ── */
+  .jans-section { padding: 40px 48px; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+  .work-card { background: var(--mid-bg); padding: 25px 20px; border: 1px solid var(--line-color); }
+  .work-name { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; color: var(--accent-white); text-transform: uppercase; margin-bottom: 8px; }
+  .work-desc { font-size: 12px; color: var(--text-gray); line-height: 1.6; }
+
+  /* ── FOOTER (تقليل المسافات النهائية) ── */
+  footer { padding: 30px 48px; border-top: 1px solid var(--line-color); text-align: center; margin-top: 20px; }
+  .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 8px; color: var(--accent-white); margin-bottom: 5px; }
+  
+  /* ── INSTAGRAM BAR (مركز وواضح) ── */
+  .credit-bar { padding: 30px 20px; text-align: center; background: #000; border-top: 1px solid var(--line-color); }
+  .insta-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--accent-white);
+    text-decoration: none;
+    text-transform: uppercase;
+    border: 1px solid var(--accent-white);
+    padding: 12px 25px;
+    transition: all 0.4s ease;
+    display: inline-block;
+  }
+  .insta-btn:hover { background: var(--accent-white); color: #000; letter-spacing: 6px; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:translateY(0); } }
+  @media (max-width: 900px) { 
+    .specs-list, .works-grid { grid-template-columns: 1fr; } 
+    .spec-row:nth-child(odd) { padding-right: 0; border-right: none; }
+    .spec-row:nth-child(even) { padding-left: 0; }
+    nav { padding: 15px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">LAMBORGHINI</div>
+  <div class="nav-right">JAN'S WORKS · SVJ 63</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">LIMITED EDITION · 63 UNITS</div>
+  <h1 class="hero-title">AVENTADOR SVJ 63</h1>
+  <div class="hero-image-wrap">
+    <img src="https://i.postimg.cc/B6KGftp5/IMG-20260412-095359-176.jpg" alt="Aventador SVJ 63 — Designed by Jan">
+  </div>
+</section>
+
+<section class="specs-section">
+  <div class="section-label">TECHNICAL SPECIFICATIONS</div>
+  <div class="specs-list">
+    <div class="spec-row"><span>ENGINE</span><span class="spec-val">6.5L V12</span></div>
+    <div class="spec-row"><span>MAX POWER</span><span class="spec-val">770 HP</span></div>
+    <div class="spec-row"><span>0-100 KM/H</span><span class="spec-val">2.8 SEC</span></div>
+    <div class="spec-row"><span>TOP SPEED</span><span class="spec-val">350 KM/H</span></div>
+  </div>
+</section>
+
+<section class="jans-section">
+  <div class="section-label">PORTFOLIO EXAMPLES</div>
+  <div class="works-grid">
+    <div class="work-card">
+      <h3 class="work-name">Visual Identity</h3>
+      <p class="work-desc">Automotive precision translated into graphic language.</p>
+    </div>
+    <div class="work-card">
+      <h3 class="work-name">Motion Design</h3>
+      <p class="work-desc">Rhythm inspired by high-performance V12 engines.</p>
+    </div>
+    <div class="work-card">
+      <h3 class="work-name">VFX Artwork</h3>
+      <p class="work-desc">Ultra-realistic visualizations of hypercars.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">JAN'S WORKS</div>
+  <p style="color: var(--text-dim); font-size: 9px; letter-spacing: 2px;">© 2026 GRAPHIC ALCHEMIST</p>
+</footer>
+
+<div class="credit-bar">
+    <a href="https://www.instagram.com/jan.designs.vfx?igsh=M3V5cGUzbDJ5aWZu" target="_blank" class="insta-btn">
+        FOLLOW @JAN.DESIGNS.VFX
+    </a>
+</div>
+
+<script>
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.spec-row, .work-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(15px)';
+    el.style.transition = 'all 0.5s ease-out';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
